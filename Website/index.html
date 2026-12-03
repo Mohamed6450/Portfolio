@@ -67,6 +67,52 @@
       }
     }
   </style>
+
+  <!-- Structured Data (Schema.org ProfilePage & Person) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "dateModified": "2026-12-03",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Mohamed Rokaya",
+      "jobTitle": "Medical AI Data Annotator, Clinical Reviewer & Biostatistician",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Arab Academy for Science, Technology and Maritime Transport (AASTMT) — Alamein"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Alexandria",
+        "addressCountry": "EG"
+      },
+      "knowsAbout": [
+        "Medical AI Evaluation & RLHF",
+        "Clinical MCQ & Psychometric Auditing",
+        "USMLE Step 1 & MRCS Part A",
+        "Biostatistics & Survival Analysis in R",
+        "NHANES Complex Survey Design",
+        "Frontend Medical EdTech Engineering"
+      ],
+      "sameAs": [
+        "https://github.com/Mohamed6450"
+      ]
+    }
+  }
+  </script>
+
+  <style>
+    @media print {
+      a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        font-size: 0.78em;
+        color: #475569;
+        word-break: break-all;
+      }
+      #recruiter-drawer, #recruiter-fab { display: none !important; }
+    }
+  </style>
 </head>
 <body class="bg-slate-50 text-[#0f172a] dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-teal-600 selection:text-white transition-colors duration-200">
 
@@ -1885,6 +1931,117 @@
       renderAuditLab();
       renderForestPlot();
       initScrollSpy();
+    });
+  </script>
+
+  <!-- Floating Recruiter Command Button (Shortcut: K) -->
+  <button id="recruiter-fab" onclick="toggleRecruiterDrawer()" title="Open Recruiter Quick-Brief & Shortcuts (Press K)"
+    class="fixed bottom-5 left-5 z-40 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900/95 dark:bg-slate-800/95 text-white text-xs font-semibold border border-teal-500/40 shadow-xl hover:border-teal-400 transition backdrop-blur-md">
+    <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+    <span>Recruiter Brief</span>
+    <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-slate-700 text-slate-300 border border-slate-600">K</kbd>
+  </button>
+
+  <!-- Recruiter Quick-Brief & Command Drawer -->
+  <div id="recruiter-drawer" role="dialog" aria-modal="true" aria-labelledby="recruiter-drawer-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="w-full max-w-xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/80">
+        <div>
+          <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">HIRING MANAGER &amp; AI TEAM DOSSIER</span>
+          <h3 id="recruiter-drawer-title" class="text-base font-bold text-slate-900 dark:text-white mt-0.5">Mohamed Rokaya — Executive Summary &amp; Quick Actions</h3>
+        </div>
+        <button onclick="toggleRecruiterDrawer(false)" class="p-2 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800 transition" aria-label="Close Recruiter Brief">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-4 text-sm text-slate-700 dark:text-slate-300">
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 text-xs leading-relaxed">
+          <p class="font-semibold text-slate-900 dark:text-white mb-1">1-Paragraph Candidate Pitch (Ready to Paste):</p>
+          <p id="recruiter-pitch-text">Mohamed Rokaya is a 4th-year MBBCh candidate (AASTMT Alamein, clinical surgery rotations) combining rigorous clinical reasoning with large-scale medical AI quality auditing and R biostatistics. He has authored and psychometrically audited 4,784+ MRCS Part A / USMLE-style clinical items, engineered dark-mode medical Q-bank web applications, and leads survey-weighted Cox and restricted cubic spline survival modeling in R (NHANES 2005–2018, N = 27,931 complete cases).</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button onclick="copyRecruiterPitch()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition shadow-sm">
+            <span>Copy Candidate Pitch</span>
+          </button>
+          <button onclick="downloadExecutiveBrief()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition shadow-sm">
+            <span>Download Brief (.md)</span>
+          </button>
+        </div>
+
+        <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Keyboard Navigation Shortcuts</p>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/60"><span>Recruiter Brief</span><kbd class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600">K</kbd></div>
+            <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/60"><span>Toggle Theme</span><kbd class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600">T</kbd></div>
+            <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/60"><span>Jump to Sections</span><kbd class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600">1 – 5</kbd></div>
+            <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/60"><span>Print / Save PDF</span><kbd class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600">P</kbd></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleRecruiterDrawer(forceState) {
+      const drawer = document.getElementById('recruiter-drawer');
+      if (!drawer) return;
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !shouldOpen);
+      drawer.classList.toggle('flex', shouldOpen);
+    }
+
+    function copyRecruiterPitch() {
+      const text = document.getElementById('recruiter-pitch-text')?.innerText || '';
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => {
+          if (typeof showToast === 'function') showToast('Candidate pitch copied to clipboard');
+        });
+      }
+    }
+
+    function downloadExecutiveBrief() {
+      const md = [
+        '# Mohamed Rokaya — Medical AI Data Annotator & Clinical Reviewer',
+        '- **Location:** Alexandria, Egypt (Remote-Ready, UTC+2)',
+        '- **Education:** 4th-Year MBBCh Candidate, Arab Academy for Science, Technology and Maritime Transport (AASTMT — Alamein)',
+        '- **Clinical & AI QA:** Authored & psychometrically audited 4,784+ MRCS Part A & USMLE-style items; defect taxonomy across factual accuracy, distractor plausibility, and clinical guideline alignment.',
+        '- **Biostatistics & R:** Lead statistician on NHANES 2005–2018 mortality cohort (N = 27,931 complete cases; 2,867 deaths) using R (`survey`, `survival`, `rms` restricted cubic splines).',
+        '- **Software & EdTech:** Built and deployed Surgery II Q-Bank web platform via HTML/Tailwind/JS, GitHub, and Vercel.',
+        '- **GitHub:** https://github.com/Mohamed6450'
+      ].join('\n');
+      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Mohamed-Rokaya-Executive-Brief.md';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      if (typeof showToast === 'function') showToast('Downloaded Mohamed-Rokaya-Executive-Brief.md');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.metaKey || e.ctrlKey || e.altKey) return;
+      const key = e.key.toLowerCase();
+      if (key === 'k') {
+        e.preventDefault();
+        toggleRecruiterDrawer();
+      } else if (key === 'escape') {
+        toggleRecruiterDrawer(false);
+      } else if (key === 't' && typeof toggleTheme === 'function') {
+        toggleTheme();
+      } else if (key === 'p') {
+        e.preventDefault();
+        window.print();
+      } else if (['1', '2', '3', '4', '5'].includes(key)) {
+        const anchors = Array.from(document.querySelectorAll('header nav a[href^="#"]'));
+        const idx = parseInt(key, 10) - 1;
+        if (anchors[idx]) anchors[idx].click();
+      }
     });
   </script>
 </body>
