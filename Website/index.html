@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mohamed Rokaya — Medical AI Data Annotator, Clinical Reviewer & Biostatistician</title>
+  <meta name="description" content="Portfolio of Mohamed Rokaya — 4th-Year MBBCh Candidate (AASTMT), Medical AI Data Annotator, Clinical MCQ & Anki Auditor, and R Biostatistician." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,14 +35,18 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
-    .tab-transition {
-      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
   </style>
 </head>
 <body class="bg-slate-50 text-[#0f172a] dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-teal-600 selection:text-white transition-colors duration-200">
 
-  <!-- Toast Notification Banner (No alert() used) -->
+  <!-- Toast Notification Banner -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
     <div class="flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border border-teal-200 dark:border-teal-800 bg-white dark:bg-slate-900 text-sm font-medium text-slate-800 dark:text-slate-100">
       <span class="flex h-2.5 w-2.5 rounded-full bg-teal-500"></span>
@@ -49,9 +54,9 @@
     </div>
   </div>
 
-  <!-- Reference Preview Modal -->
-  <div id="ref-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-    <div class="w-full max-w-2xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+  <!-- Reference & Resume Preview Modal -->
+  <div id="ref-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div id="modal-dialog" class="w-full max-w-2xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden transition-all">
       <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/80">
         <div>
           <span id="modal-tag" class="text-[11px] font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">VERIFIED REFERENCE ARTIFACT</span>
@@ -61,7 +66,7 @@
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
-      <div id="modal-body" class="p-6 text-sm text-slate-700 dark:text-slate-300 space-y-4 max-h-[72vh] overflow-y-auto leading-relaxed"></div>
+      <div id="modal-body" class="p-6 text-sm text-slate-700 dark:text-slate-300 space-y-4 max-h-[75vh] overflow-y-auto leading-relaxed"></div>
       <div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex flex-wrap items-center justify-between gap-3">
         <button id="modal-copy-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-700 transition">
           Copy Citation Summary
@@ -94,20 +99,24 @@
         </a>
 
         <!-- Desktop Anchor Navigation -->
-        <nav class="hidden md:flex items-center gap-1 bg-slate-100/90 dark:bg-slate-900/90 p-1 rounded-xl border border-slate-200/70 dark:border-slate-800">
-          <a href="#overview" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-400 hover:bg-white dark:hover:bg-slate-800 transition">Overview</a>
-          <a href="#audit-lab" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-400 hover:bg-white dark:hover:bg-slate-800 transition">Live Q-Bank &amp; Audit Lab</a>
-          <a href="#nhanes-study" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-400 hover:bg-white dark:hover:bg-slate-800 transition">NHANES Study</a>
-          <a href="#cv-references" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-400 hover:bg-white dark:hover:bg-slate-800 transition">CV &amp; References</a>
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 bg-slate-100/90 dark:bg-slate-900/90 p-1 rounded-xl border border-slate-200/70 dark:border-slate-800">
+          <a href="#overview" data-nav="overview" class="nav-link px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">Overview</a>
+          <a href="#audit-lab" data-nav="audit-lab" class="nav-link px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">Live Q-Bank &amp; Audit Lab</a>
+          <a href="#anki-decks" data-nav="anki-decks" class="nav-link px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">Anki Decks</a>
+          <a href="#nhanes-study" data-nav="nhanes-study" class="nav-link px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">NHANES Study</a>
+          <a href="#cv-references" data-nav="cv-references" class="nav-link px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">CV &amp; References</a>
         </nav>
 
-        <!-- Actions: Theme Switcher + Direct Live Q-Bank CTA -->
-        <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Actions: Theme Switcher + Resume Quick-Open + Live Q-Bank CTA -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
           <button id="theme-toggle" type="button" onclick="toggleTheme()" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-teal-500 dark:hover:border-teal-500 transition shadow-sm" aria-label="Toggle Light/Dark Theme" title="Switch Light / Dark Theme">
-            <!-- Sun Icon (shown in dark mode) -->
             <svg id="icon-sun" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-            <!-- Moon Icon (shown in light mode) -->
             <svg id="icon-moon" class="w-4 h-4 hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+
+          <button type="button" onclick="openRefModal(3)" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-teal-500 text-slate-800 dark:text-slate-200 transition shadow-sm">
+            <svg class="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span>Resume PDF</span>
           </button>
 
           <a href="https://surgery-delta.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-teal-600 hover:bg-teal-700 text-white shadow-sm shadow-teal-600/20 transition">
@@ -121,6 +130,7 @@
       <div class="flex md:hidden items-center gap-1.5 pb-2.5 overflow-x-auto no-scrollbar">
         <a href="#overview" class="shrink-0 px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300">Overview</a>
         <a href="#audit-lab" class="shrink-0 px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300">Live Q-Bank &amp; Audit Lab</a>
+        <a href="#anki-decks" class="shrink-0 px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300">Anki Decks</a>
         <a href="#nhanes-study" class="shrink-0 px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300">NHANES Study</a>
         <a href="#cv-references" class="shrink-0 px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300">CV &amp; References</a>
       </div>
@@ -134,17 +144,16 @@
     <!-- =================================================================== -->
     <section id="overview" class="scroll-mt-24">
       <div class="relative rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 lg:p-12 shadow-sm overflow-hidden">
-        <!-- Subtle Clinical Grid Accent -->
         <div class="absolute top-0 right-0 -mt-12 -mr-12 w-72 h-72 rounded-full bg-teal-500/5 dark:bg-teal-500/10 blur-3xl pointer-events-none"></div>
         <div class="absolute bottom-0 left-0 -mb-12 -ml-12 w-72 h-72 rounded-full bg-blue-600/5 dark:bg-blue-600/10 blur-3xl pointer-events-none"></div>
 
         <div class="relative z-10 flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-10">
-          <!-- Primary Executive Headshot on LEFT Side (IMG_3847 Cropped_2.jpg) -->
+          <!-- Primary Executive Headshot -->
           <div class="shrink-0 flex flex-col items-center lg:items-start">
             <div class="relative p-1.5 rounded-3xl bg-gradient-to-br from-teal-500/35 via-slate-200 to-blue-600/30 dark:from-teal-500/40 dark:via-slate-800 dark:to-blue-600/40 shadow-xl">
               <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-teal-500/30 dark:border-teal-400/30">
                 <img
-                  src="IMG_3847 Cropped.jpg"
+                  src="headshot-primary.jpg"
                   alt="Mohamed Rokaya — Medical AI Data Annotator, Clinical Reviewer & Biostatistician"
                   width="208"
                   height="208"
@@ -165,28 +174,24 @@
 
           <!-- Right-Side Identity, Value Proposition & Contact Block -->
           <div class="flex-1 min-w-0">
-            <!-- Header Badge -->
             <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 dark:bg-teal-950/60 border border-teal-200/80 dark:border-teal-800/80 text-teal-800 dark:text-teal-300 text-xs font-semibold tracking-wide mb-4">
               <span class="w-2 h-2 rounded-full bg-teal-600 dark:bg-teal-400"></span>
               <span>4th-Year Medical Student · AAST Alamein · USMLE Step 1 Candidate</span>
             </div>
 
-            <!-- Name -->
             <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0f172a] dark:text-white leading-[1.12]">
               Mohamed Rokaya
             </h1>
 
-            <!-- Value Proposition Headline -->
             <p class="mt-2.5 text-base sm:text-xl font-bold text-teal-700 dark:text-teal-400 tracking-tight">
               Bridging Clinical Medicine, Psychometric AI Auditing, and Survey Epidemiology
             </p>
 
-            <!-- Subtitle -->
             <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-normal max-w-3xl">
-              Combining bedside clinical training (<span class="font-semibold text-slate-900 dark:text-white">MBBCh Candidate, AASTMT – Alamein</span>) with human-in-the-loop LLM auditing, psychometric MCQ calibration, evidence-based guideline verification, and complex survey-weighted statistical modeling in R.
+              Combining bedside clinical training (<span class="font-semibold text-slate-900 dark:text-white">MBBCh Candidate, AASTMT – Alamein</span>) with human-in-the-loop LLM auditing, psychometric MCQ &amp; Semesters 1–5 Anki deck engineering, evidence-based guideline verification, and complex survey-weighted statistical modeling in R.
             </p>
 
-            <!-- Contact & Reference Links Bar (All Clickable + One-Click Email Copy) -->
+            <!-- Contact & Reference Links Bar -->
             <div class="mt-6 flex flex-wrap items-center gap-2.5 text-xs sm:text-sm">
               <!-- Location -->
               <a href="https://maps.google.com/?q=Alexandria,Egypt" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100/90 dark:bg-slate-800/90 hover:bg-slate-200/80 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium border border-slate-200/70 dark:border-slate-700/70 transition">
@@ -200,15 +205,27 @@
                   <svg class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                   <span>m7mdmahmoud9@gmail.com</span>
                 </a>
-                <button type="button" onclick="copyTextFallback('m7mdmahmoud9@gmail.com')" title="Copy Email Address" aria-label="Copy Email Address" class="px-2.5 py-2 border-l border-slate-200 dark:border-slate-700 text-slate-500 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400 hover:bg-slate-200/80 dark:hover:bg-slate-800 transition">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                <button type="button" onclick="copyTextFallback('m7mdmahmoud9@gmail.com', 'Email address copied to clipboard')" title="Copy Email Address" aria-label="Copy Email Address" class="px-2.5 py-2 border-l border-slate-200 dark:border-slate-700 text-slate-500 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400 hover:bg-slate-200/80 dark:hover:bg-slate-800 transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                 </button>
               </div>
 
-              <!-- Live Q-Bank -->
-              <a href="https://surgery-delta.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-teal-50 dark:bg-teal-950/70 hover:bg-teal-100 dark:hover:bg-teal-900/70 text-teal-800 dark:text-teal-300 font-semibold border border-teal-200 dark:border-teal-800 transition">
-                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
-                <span>Live Q-Bank</span>
+              <!-- Resume PDF Modal + Download -->
+              <div class="inline-flex items-center rounded-xl bg-teal-50 dark:bg-teal-950/70 border border-teal-200 dark:border-teal-800 overflow-hidden">
+                <button type="button" onclick="openRefModal(3)" class="inline-flex items-center gap-2 pl-3.5 pr-2.5 py-2 hover:bg-teal-100 dark:hover:bg-teal-900/70 text-teal-800 dark:text-teal-300 font-semibold transition">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                  <span>Resume (PDF)</span>
+                </button>
+                <a href="Mohamed_Rokaya_Resume.pdf" download="Mohamed_Rokaya_Resume.pdf" title="Download Resume PDF" aria-label="Download Resume PDF" class="px-2.5 py-2 border-l border-teal-200 dark:border-teal-800 text-teal-700 dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-900/70 transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                </a>
+              </div>
+
+              <!-- Anki Flashcards (Sem 1-5) Google Drive Button -->
+              <a href="https://drive.google.com/drive/folders/1LGo1BQ2YW7XxPVqwZYXvqUWb8rv7G3vn?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 dark:hover:bg-amber-900/70 text-amber-800 dark:text-amber-300 font-semibold border border-amber-200 dark:border-amber-800 transition">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                <span>Anki Decks (Sem 1–5)</span>
+                <svg class="w-3 h-3 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
 
               <!-- GitHub -->
@@ -243,7 +260,7 @@
               <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-blue-100 dark:bg-blue-900/60 text-blue-800 dark:text-blue-300">RLHF / QA</span>
             </div>
             <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">1,000+</div>
-            <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Manually Audited Items (Clinical Guidelines &amp; Psychometric Verification)</p>
+            <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Manually Audited Items + Semesters 1–5 Curriculum Anki Decks</p>
           </div>
 
           <div class="p-5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 hover:border-teal-500/50 transition">
@@ -271,7 +288,6 @@
     <!-- 2. LIVE Q-BANK & INTERACTIVE MCQ PSYCHOMETRIC AUDIT LAB             -->
     <!-- =================================================================== -->
     <section id="audit-lab" class="scroll-mt-24 space-y-6">
-      <!-- Section Header -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">01 · Clinical LLM Evaluation &amp; Psychometrics</span>
@@ -284,7 +300,7 @@
         </div>
       </div>
 
-      <!-- Prominent Showcase Banner for Deployed Live Q-Bank -->
+      <!-- Showcase Banner for Deployed Live Q-Bank -->
       <div class="rounded-2xl bg-gradient-to-r from-[#0f172a] via-slate-900 to-slate-800 text-white p-6 sm:p-8 shadow-lg border border-slate-800">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div class="space-y-3">
@@ -319,7 +335,6 @@
       <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden">
         <!-- Control Toolbar -->
         <div class="p-4 sm:p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/90 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <!-- Sample Question Selector -->
           <div class="flex flex-col sm:flex-row sm:items-center gap-2">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1">Select Item:</span>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -334,7 +349,6 @@
             </div>
           </div>
 
-          <!-- Audit Mode Toggle -->
           <div class="flex flex-wrap items-center gap-1.5 bg-slate-200/70 dark:bg-slate-800 p-1 rounded-xl">
             <button id="mode-audited" onclick="setAuditMode('audited')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-white dark:bg-slate-900 text-teal-700 dark:text-teal-400 shadow-sm">
               Audited Live Q-Bank Version
@@ -364,15 +378,11 @@
             </span>
           </div>
 
-          <p id="q-stem" class="text-base sm:text-lg font-medium text-slate-900 dark:text-slate-100 leading-relaxed">
-            <!-- Populated by JS -->
-          </p>
+          <p id="q-stem" class="text-base sm:text-lg font-medium text-slate-900 dark:text-slate-100 leading-relaxed"></p>
         </div>
 
-        <!-- Dynamic MCQ Content Container (Single View or Side-by-Side) -->
-        <div id="mcq-workspace" class="p-6 sm:p-8">
-          <!-- Populated dynamically via JS -->
-        </div>
+        <!-- Dynamic MCQ Content Container -->
+        <div id="mcq-workspace" class="p-6 sm:p-8"></div>
 
         <!-- Live Psychometric & Rubric Telemetry Panel -->
         <div class="p-6 sm:p-8 bg-slate-50 dark:bg-slate-950/60 border-t border-slate-200 dark:border-slate-800">
@@ -389,26 +399,20 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <!-- Option Word-Count Distribution Bars (A-E) -->
             <div class="lg:col-span-6 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800">
               <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Option Word-Count Distribution (A–E)</span>
                 <span class="text-[11px] text-slate-500 dark:text-slate-400">Detects "Test-Wiseness" Length Cueing</span>
               </div>
-              <div id="word-count-bars" class="space-y-3">
-                <!-- Populated dynamically -->
-              </div>
+              <div id="word-count-bars" class="space-y-3"></div>
             </div>
 
-            <!-- 4-Dimension Audit Rubric Scores -->
             <div class="lg:col-span-6 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800">
               <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Clinical AI Evaluation Rubric Scores</span>
                 <span class="text-[11px] text-slate-500 dark:text-slate-400">Human-in-the-Loop QA Standard</span>
               </div>
-              <div id="rubric-scores" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <!-- Populated dynamically -->
-              </div>
+              <div id="rubric-scores" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
             </div>
           </div>
         </div>
@@ -416,11 +420,95 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 3. SELECTED NHANES BIOSTATISTICS REFERENCE SECTION                  -->
+    <!-- 3. CURRICULUM ANKI FLASHCARD DECKS SHOWCASE SECTION                 -->
+    <!-- =================================================================== -->
+    <section id="anki-decks" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">02 · Spaced-Repetition Knowledge Engineering</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            Curriculum-Mapped Anki Flashcard Decks (Semesters 1–5)
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-3xl">
+            Longitudinal active-recall flashcard repository covering institutional medical modules across Semesters 1 through 5—combining personally authored cards with AI-assisted cards individually audited and verified against primary lecture slides.
+          </p>
+        </div>
+      </div>
+
+      <!-- Showcase Banner & Main Window for Anki Flashcards on Google Drive -->
+      <div class="rounded-3xl bg-gradient-to-br from-[#0f172a] via-slate-900 to-amber-950/90 text-white p-6 sm:p-10 shadow-lg border border-slate-800 relative overflow-hidden">
+        <div class="absolute top-0 right-0 -mt-16 -mr-16 w-80 h-80 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="space-y-4 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              <span>PUBLIC GOOGLE DRIVE ARCHIVE · SEMESTERS 1–5</span>
+            </div>
+
+            <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              AASTMT Medical Curriculum Anki Decks (.apkg)
+            </h3>
+
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Structured by academic semester and organ-system module to enforce atomic active recall, high-yield clinical associations, and zero hallucinated facts. Every AI-assisted flashcard underwent line-by-line human clinical verification prior to release.
+            </p>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="px-3 py-1 rounded-lg bg-white/10 text-xs font-medium text-amber-200 border border-amber-400/20">Semesters 1–5 Complete</span>
+              <span class="px-3 py-1 rounded-lg bg-white/10 text-xs font-medium text-slate-200 border border-white/10">100% Human-Verified</span>
+              <span class="px-3 py-1 rounded-lg bg-white/10 text-xs font-medium text-slate-200 border border-white/10">Lecture-Grounded</span>
+              <span class="px-3 py-1 rounded-lg bg-white/10 text-xs font-medium text-slate-200 border border-white/10">Cloze &amp; Basic Active Recall</span>
+            </div>
+          </div>
+
+          <div class="shrink-0 flex flex-col sm:flex-row lg:flex-col gap-3">
+            <a href="https://drive.google.com/drive/folders/1LGo1BQ2YW7XxPVqwZYXvqUWb8rv7G3vn?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/25 transition">
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+              <span>Open Anki Decks on Google Drive</span>
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+            <button type="button" onclick="openRefModal(4)" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 font-semibold text-xs border border-white/15 transition">
+              <span>Inspect Archive Metadata &amp; QA Protocol</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3-Column QA & Structure Breakdown Inside Main Showcase Window -->
+        <div class="relative z-10 mt-8 pt-6 border-t border-white/10 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+            <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-300">01 · Curriculum Organization</span>
+            <h4 class="mt-1 text-sm font-bold text-white">Semesters 1 through 5</h4>
+            <p class="mt-1 text-xs text-slate-300 leading-relaxed">
+              Organized cleanly by semester and institutional module so students can import targeted <code class="font-mono text-amber-200">.apkg</code> decks aligned with current block exams.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+            <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-teal-300">02 · Hybrid Authoring</span>
+            <h4 class="mt-1 text-sm font-bold text-white">Human + Audited AI Pipeline</h4>
+            <p class="mt-1 text-xs text-slate-300 leading-relaxed">
+              Combines manually crafted cards from bedside &amp; lecture notes with LLM-drafted cards individually refined for single-concept atomicity.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+            <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-blue-300">03 · Clinical Fact-Checking</span>
+            <h4 class="mt-1 text-sm font-bold text-white">Zero Unverified Prompts</h4>
+            <p class="mt-1 text-xs text-slate-300 leading-relaxed">
+              Every card is cross-checked against faculty lecture slides and standard medical references to eliminate ambiguity and false clinical cues.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. SELECTED NHANES BIOSTATISTICS REFERENCE SECTION                  -->
     <!-- =================================================================== -->
     <section id="nhanes-study" class="scroll-mt-24 space-y-6">
       <div>
-        <span class="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">02 · Complex Survey Biostatistics &amp; Epidemiology in R</span>
+        <span class="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">03 · Complex Survey Biostatistics &amp; Epidemiology in R</span>
         <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
           NHANES 2005–2018 Survival &amp; Interaction Modeling
         </h2>
@@ -462,7 +550,6 @@
 
       <!-- Interactive Study Tabs Container -->
       <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden">
-        <!-- Tab Bar -->
         <div class="p-3 sm:p-4 bg-slate-50 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 flex flex-wrap gap-2">
           <button id="nhanes-tab-1" onclick="setNhanesTab(1)" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-blue-600 text-white shadow-sm">
             1. Executive Summary &amp; Headline Metrics
@@ -475,7 +562,7 @@
           </button>
         </div>
 
-        <!-- TAB 1: Executive Summary & Headline Metrics -->
+        <!-- TAB 1 -->
         <div id="nhanes-panel-1" class="p-6 sm:p-8 space-y-6">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80">
@@ -515,7 +602,6 @@
             </div>
           </div>
 
-          <!-- Key Clinical Takeaway Callout -->
           <div class="p-5 rounded-2xl bg-slate-900 dark:bg-slate-950 text-white border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1">
               <span class="text-xs font-bold uppercase tracking-wider text-teal-400">KEY CLINICAL EFFECT MODIFICATION FINDING</span>
@@ -526,9 +612,8 @@
           </div>
         </div>
 
-        <!-- TAB 2: Staged Cox Models & Joint Exposure Matrix (Tables 2 & 3B) -->
+        <!-- TAB 2 -->
         <div id="nhanes-panel-2" class="hidden p-6 sm:p-8 space-y-8">
-          <!-- Table 2 -->
           <div>
             <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-1">
               Table 2 · Model 2 Survey-Weighted Cox Proportional Hazards (N = 27,931)
@@ -588,7 +673,6 @@
             </div>
           </div>
 
-          <!-- Table 3B: 6-Group Joint Exposure Matrix -->
           <div>
             <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-1">
               Table 3B · 6-Group Joint Exposure Risk Matrix (SII × OBS)
@@ -597,7 +681,6 @@
               Reference Group: Low–Moderate SII (Q1–Q3) + High OBS (T3), HR = 1.00.
             </p>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <!-- Column 1: High OBS (T3) -->
               <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 space-y-3">
                 <div class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">High Antioxidant Balance (OBS T3)</div>
                 <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-teal-200 dark:border-teal-800">
@@ -610,7 +693,6 @@
                 </div>
               </div>
 
-              <!-- Column 2: Mid OBS (T2) -->
               <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 space-y-3">
                 <div class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">Moderate Balance (OBS T2)</div>
                 <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
@@ -623,7 +705,6 @@
                 </div>
               </div>
 
-              <!-- Column 3: Low OBS (T1) -->
               <div class="p-4 rounded-2xl border border-rose-200/80 dark:border-rose-900/60 bg-rose-50/40 dark:bg-rose-950/20 space-y-3">
                 <div class="text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-rose-400">Pro-Oxidant Profile (OBS T1)</div>
                 <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
@@ -639,7 +720,7 @@
           </div>
         </div>
 
-        <!-- TAB 3: Subgroup Forest Plot & Sensitivity Robustness (Tables 4 & 5) -->
+        <!-- TAB 3 -->
         <div id="nhanes-panel-3" class="hidden p-6 sm:p-8 space-y-8">
           <div>
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
@@ -656,13 +737,9 @@
               </span>
             </div>
 
-            <!-- Visual SVG/CSS Horizontal Forest Plot -->
-            <div id="forest-plot-container" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 sm:p-6 space-y-3">
-              <!-- Populated cleanly via JS -->
-            </div>
+            <div id="forest-plot-container" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 sm:p-6 space-y-3"></div>
           </div>
 
-          <!-- Table 5: Sensitivity Robustness -->
           <div>
             <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-3">
               Table 5 · Sensitivity &amp; Unmeasured Confounding Robustness Checks
@@ -698,24 +775,35 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 4. CURRICULUM VITAE & PROVIDED REFERENCE ARTIFACTS DIRECTORY        -->
+    <!-- 5. CURRICULUM VITAE & PROVIDED REFERENCE ARTIFACTS DIRECTORY        -->
     <!-- =================================================================== -->
     <section id="cv-references" class="scroll-mt-24 space-y-10">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">03 · Credentials, Clinical Rotations &amp; Evidence Archive</span>
-        <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-          Curriculum Vitae &amp; Competency Matrix
-        </h2>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">04 · Credentials, Clinical Rotations &amp; Evidence Archive</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            Curriculum Vitae &amp; Competency Matrix
+          </h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="openRefModal(3)" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition">
+            <span>Preview 1-Page PDF</span>
+          </button>
+          <a href="Mohamed_Rokaya_Resume.pdf" download="Mohamed_Rokaya_Resume.pdf" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span>Download Resume (PDF)</span>
+          </a>
+        </div>
       </div>
 
-      <!-- Editorial Clinical & Quantitative Narrative Card with Secondary Portrait (IMG_3950 Cropped_2.jpg) -->
+      <!-- Editorial Clinical & Quantitative Narrative Card -->
       <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
         <div class="flex flex-col md:flex-row items-center gap-6 sm:gap-8">
           <div class="shrink-0 w-48 sm:w-56">
             <div class="relative p-1.5 rounded-2xl bg-gradient-to-br from-slate-200 via-teal-500/20 to-amber-500/25 dark:from-slate-800 dark:via-teal-500/30 dark:to-amber-500/30 shadow-lg">
               <div class="aspect-square w-full rounded-xl overflow-hidden bg-slate-900 border border-slate-200/80 dark:border-slate-700/80">
                 <img
-                  src="IMG_3950 Cropped.jpg"
+                  src="headshot-narrative.jpg"
                   alt="Mohamed Rokaya — Clinical & Quantitative Narrative Portrait"
                   width="220"
                   height="220"
@@ -737,11 +825,11 @@
               Bridging Bedside Medicine, Human-in-the-Loop AI Alignment &amp; Survival Biostatistics
             </h3>
             <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              As a 4th-year MBBCh candidate rotating across Internal Medicine and Surgery at AASTMT – Alamein, my work centers on eliminating the reliability gap in clinical reasoning systems. Whether auditing over 1,000 LLM-generated surgical vignettes for psychometric cueing and guideline fidelity or modeling 14-year mortality hazards across 33,136 NHANES adults in R, I apply rigorous clinical verification and reproducible statistical discipline to every dataset.
+              As a 4th-year MBBCh candidate rotating across Internal Medicine and Surgery at AASTMT – Alamein, my work centers on eliminating the reliability gap in clinical reasoning systems. From building and auditing module-specific Anki decks across Semesters 1–5 and vetting over 1,000 LLM-generated surgical vignettes for psychometric cueing to modeling 14-year mortality hazards across 33,136 NHANES adults in R, I apply rigorous clinical verification and reproducible statistical discipline to every dataset.
             </p>
             <div class="pt-1 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-400">
               <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">Evidence-Based Guideline Verification</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">Psychometric Distractor Engineering</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">Psychometric Distractor &amp; Anki Engineering</span>
               <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">Survey-Weighted Cox &amp; RCS Modeling</span>
             </div>
           </div>
@@ -751,7 +839,6 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <!-- Left 7 Cols: Experience & Education Timeline -->
         <div class="lg:col-span-7 space-y-6">
-          <!-- Experience Card -->
           <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-6">
             <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
               <span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
@@ -759,22 +846,26 @@
             </h3>
 
             <div class="space-y-6 border-l-2 border-slate-200 dark:border-slate-800 ml-1.5 pl-5">
-              <!-- Role 1 -->
               <div class="relative">
                 <span class="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-teal-600 ring-4 ring-white dark:ring-slate-900"></span>
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h4 class="text-base font-bold text-slate-900 dark:text-white">Medical AI Question Bank Developer &amp; Clinical Content Reviewer</h4>
+                  <h4 class="text-base font-bold text-slate-900 dark:text-white">Medical AI Content Developer &amp; Clinical Reviewer</h4>
                   <span class="px-2.5 py-0.5 rounded-md text-xs font-mono font-semibold bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800">2023 – Present</span>
                 </div>
                 <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5">Independent Academic Initiative, AASTMT – Alamein, Egypt</p>
                 <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 list-disc pl-4 leading-relaxed">
-                  <li>Engineered and deployed the live <strong>Surgery II (NMD4202) Q-Bank</strong> featuring <strong>4,784 MRCS Part A-style MCQs</strong> with lecture tagging and difficulty stratification.</li>
+                  <li>Engineered and deployed the live <strong>Surgery II (NMD4202) Q-Bank</strong> in 2026 featuring <strong>4,784 MRCS Part A-style MCQs</strong> with lecture tagging and difficulty stratification.</li>
                   <li>Manually audited <strong>1,000+ LLM-generated clinical items</strong> for medical accuracy, clinical reasoning depth, distractor plausibility, and elimination of psychometric cueing bias.</li>
+                  <li>Built and audited module-specific <strong>Anki flashcard decks spanning Semesters 1–5</strong>, blending personally authored active-recall cards with AI-assisted cards individually verified against curriculum lectures.</li>
                   <li>Authored comprehensive distractor-level explanations anchored directly to verified surgical lecture sources.</li>
                 </ul>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  <a href="https://drive.google.com/drive/folders/1LGo1BQ2YW7XxPVqwZYXvqUWb8rv7G3vn?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 dark:hover:bg-amber-900/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 transition">
+                    <span>Browse Semesters 1–5 Anki Decks (Google Drive) &nearr;</span>
+                  </a>
+                </div>
               </div>
 
-              <!-- Role 2 -->
               <div class="relative">
                 <span class="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-blue-600 ring-4 ring-white dark:ring-slate-900"></span>
                 <div class="flex flex-wrap items-center justify-between gap-2">
@@ -788,7 +879,6 @@
                 </ul>
               </div>
 
-              <!-- Role 3 -->
               <div class="relative">
                 <span class="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-900"></span>
                 <div class="flex flex-wrap items-center justify-between gap-2">
@@ -842,7 +932,6 @@
           <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-6">
             <h3 class="text-lg font-bold text-slate-900 dark:text-white">Core Competency Matrix</h3>
 
-            <!-- Medical AI & Evaluation -->
             <div>
               <span class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 block mb-2.5">
                 Medical AI &amp; Clinical Evaluation
@@ -852,12 +941,12 @@
                 <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800">Clinical Fact-Checking</span>
                 <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800">Guideline Verification</span>
                 <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800">MCQ &amp; Rationale Authoring (MRCS Part A / USMLE)</span>
+                <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800">Anki Spaced-Repetition Design</span>
                 <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800">Rubric Scoring</span>
                 <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800">Prompt Design</span>
               </div>
             </div>
 
-            <!-- Data & Software -->
             <div>
               <span class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400 block mb-2.5">
                 Biostatistics, Code &amp; Digital Media
@@ -873,7 +962,6 @@
               </div>
             </div>
 
-            <!-- Languages -->
             <div>
               <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-2.5">
                 Languages
@@ -910,10 +998,10 @@
               Provided Portfolio &amp; Reference Artifacts
             </h3>
           </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Click any artifact to inspect metadata or visit live resource</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Click any artifact to inspect metadata or open repository</p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
           <!-- Artifact 1 -->
           <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-teal-500 transition flex flex-col justify-between gap-4 shadow-sm">
             <div>
@@ -944,15 +1032,15 @@
                 AUDIT ARTIFACTS
               </span>
               <h4 class="mt-2.5 text-sm font-bold text-slate-900 dark:text-white">
-                2. Verified Q-Bank UI &amp; Explanation Screenshots
+                2. Verified Q-Bank UI &amp; Captures
               </h4>
               <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Authenticated item captures (<code class="font-mono text-[11px]">L4 · 37773</code> &amp; <code class="font-mono text-[11px]">L4 · 37817</code>) demonstrating distractor-level rationales and lecture grounding.
+                Authenticated item captures (<code class="font-mono text-[11px]">L4 · 37773</code> &amp; <code class="font-mono text-[11px]">L4 · 37817</code>) showing distractor rationales.
               </p>
             </div>
             <div class="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
               <button onclick="openRefModal(1)" class="flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition">
-                Inspect Details
+                Inspect
               </button>
               <button onclick="copyCitation(1)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 hover:bg-blue-100 transition">
                 Copy
@@ -960,22 +1048,45 @@
             </div>
           </div>
 
-          <!-- Artifact 3 -->
+          <!-- Artifact 3: Anki Flashcard Decks (Google Drive) -->
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-amber-500/40 dark:border-amber-500/40 hover:border-amber-500 transition flex flex-col justify-between gap-4 shadow-sm">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+                ANKI ARCHIVE
+              </span>
+              <h4 class="mt-2.5 text-sm font-bold text-slate-900 dark:text-white">
+                3. Semesters 1–5 Anki Flashcard Decks
+              </h4>
+              <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Module-specific Anki decks combining original active-recall cards and human-verified AI cards.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <button onclick="openRefModal(4)" class="flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition">
+                Inspect
+              </button>
+              <a href="https://drive.google.com/drive/folders/1LGo1BQ2YW7XxPVqwZYXvqUWb8rv7G3vn?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-600 hover:bg-amber-700 text-white transition">
+                Drive &nearr;
+              </a>
+            </div>
+          </div>
+
+          <!-- Artifact 4: NHANES Report -->
           <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-teal-500 transition flex flex-col justify-between gap-4 shadow-sm">
             <div>
               <span class="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
-                PRIMARY BIOSTATS PDF
+                BIOSTATS REPORT
               </span>
               <h4 class="mt-2.5 text-sm font-bold text-slate-900 dark:text-white">
-                3. NHANES 2005–2018 Statistical Analysis Report
+                4. NHANES 2005–2018 Analysis Report
               </h4>
               <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                7-page formal statistical report (<strong>N = 33,136</strong>; 27,931 complete cases) with survey-weighted Cox models and E-values.
+                Formal statistical report (<strong>N = 33,136</strong>) with survey-weighted Cox models and E-values.
               </p>
             </div>
             <div class="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
               <button onclick="openRefModal(2)" class="flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition">
-                Inspect Details
+                Inspect
               </button>
               <a href="https://data-analysisforobsandsii.vercel.app/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-600 hover:bg-teal-700 text-white transition">
                 Visit &nearr;
@@ -983,26 +1094,26 @@
             </div>
           </div>
 
-          <!-- Artifact 4 -->
-          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-teal-500 transition flex flex-col justify-between gap-4 shadow-sm">
+          <!-- Artifact 5: Resume PDF -->
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-teal-500/40 dark:border-teal-500/40 hover:border-teal-500 transition flex flex-col justify-between gap-4 shadow-sm">
             <div>
-              <span class="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+              <span class="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800">
                 CURRICULUM VITAE PDF
               </span>
               <h4 class="mt-2.5 text-sm font-bold text-slate-900 dark:text-white">
-                4. Medical AI Data Annotator Resume
+                5. Medical AI Annotator Resume
               </h4>
               <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Verified academic, clinical rotation, LLM evaluation, and biostatistics credentials for Mohamed Rokaya.
+                1-page PDF resume with clinical rotations, LLM &amp; Anki QA metrics, and R biostatistics.
               </p>
             </div>
             <div class="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
               <button onclick="openRefModal(3)" class="flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition">
-                Inspect Details
+                View PDF
               </button>
-              <button onclick="copyCitation(3)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 transition">
-                Copy
-              </button>
+              <a href="Mohamed_Rokaya_Resume.pdf" download="Mohamed_Rokaya_Resume.pdf" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-600 hover:bg-teal-700 text-white transition">
+                Save &darr;
+              </a>
             </div>
           </div>
         </div>
@@ -1019,6 +1130,10 @@
       <div class="flex flex-wrap items-center gap-4">
         <a href="mailto:m7mdmahmoud9@gmail.com" class="hover:text-teal-600 dark:hover:text-teal-400 transition">m7mdmahmoud9@gmail.com</a>
         <span>·</span>
+        <a href="Mohamed_Rokaya_Resume.pdf" download="Mohamed_Rokaya_Resume.pdf" class="hover:text-teal-600 dark:hover:text-teal-400 transition">Resume (PDF)</a>
+        <span>·</span>
+        <a href="https://drive.google.com/drive/folders/1LGo1BQ2YW7XxPVqwZYXvqUWb8rv7G3vn?usp=sharing" target="_blank" rel="noopener noreferrer" class="hover:text-teal-600 dark:hover:text-teal-400 transition">Anki Decks (Sem 1–5)</a>
+        <span>·</span>
         <a href="https://surgery-delta.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-teal-600 dark:hover:text-teal-400 transition">Surgery II Q-Bank</a>
         <span>·</span>
         <a href="https://github.com/Mohamed6450" target="_blank" rel="noopener noreferrer" class="hover:text-teal-600 dark:hover:text-teal-400 transition">GitHub</a>
@@ -1030,6 +1145,9 @@
 
   <!-- Interactive Application Logic -->
   <script>
+    const RESUME_PDF_URL = "Mohamed_Rokaya_Resume.pdf";
+    const ANKI_DRIVE_URL = "https://drive.google.com/drive/folders/1LGo1BQ2YW7XxPVqwZYXvqUWb8rv7G3vn?usp=sharing";
+
     // =========================================================================
     // DATA: AUTHENTIC Q-BANK SAMPLES (AUDITED VS. UNAUDITED RAW LLM)
     // =========================================================================
@@ -1039,7 +1157,7 @@
         topic: "Colorectal & Acute Abdomen — Uncomplicated Sigmoid Volvulus",
         stem: "A 72-year-old man presents with acute lower abdominal pain, obstipation, and massive abdominal distension. An abdominal X-ray shows a massively dilated loop of large bowel arising from the pelvis and extending toward the right upper quadrant with a classic 'coffee-bean' appearance. He is hemodynamically stable with no signs of peritonitis. Which of the following is the most appropriate initial step in management?",
         audited: {
-          correctIndex: 2, // C
+          correctIndex: 2,
           options: [
             { letter: "A", text: "Urgent surgical sigmoidectomy with primary anastomosis" },
             { letter: "B", text: "Hartmann's procedure via emergency laparotomy" },
@@ -1062,7 +1180,7 @@
           ]
         },
         unaudited: {
-          correctIndex: 2, // C
+          correctIndex: 2,
           options: [
             { letter: "A", text: "Urgent surgical resection" },
             { letter: "B", text: "Emergency laparotomy" },
@@ -1091,7 +1209,7 @@
         topic: "Colorectal & Acute Abdomen — Strangulated / Peritonitic Sigmoid Volvulus",
         stem: "A 68-year-old woman with a history of chronic constipation and dementia from a nursing home is brought to the emergency department with sudden-onset colicky abdominal pain, vomiting, and severe abdominal distension. Her temperature is 38.6°C, heart rate is 124/min, and blood pressure is 88/54 mmHg. Abdominal examination reveals diffuse tenderness, guarding, and rebound tenderness. What is the most appropriate management?",
         audited: {
-          correctIndex: 1, // B
+          correctIndex: 1,
           options: [
             { letter: "A", text: "Flexible sigmoidoscopic decompression and rectal tube insertion" },
             { letter: "B", text: "Emergency exploratory laparotomy with Hartmann's procedure" },
@@ -1114,7 +1232,7 @@
           ]
         },
         unaudited: {
-          correctIndex: 1, // B
+          correctIndex: 1,
           options: [
             { letter: "A", text: "Flexible sigmoidoscopy" },
             { letter: "B", text: "Proceed directly to emergency exploratory laparotomy and resection via Hartmann's procedure because the presence of fever, hypotension, tachycardia, and rebound tenderness indicates bowel strangulation or gangrene" },
@@ -1164,7 +1282,9 @@
         tag: "ARTIFACT 01 · PRODUCTION WEB APPLICATION",
         title: "Surgery II (NMD4202) Q-Bank (MRCS Part A)",
         url: "https://surgery-delta.vercel.app/",
-        citation: "Rokaya, M. (2023–2026). Surgery II (NMD4202) Q-Bank (MRCS Part A): 4,784 Curriculum-Tagged Surgical MCQs. Deployed at https://surgery-delta.vercel.app/",
+        extLabel: "Open Live Resource →",
+        wide: false,
+        citation: "Rokaya, M. (2026). Surgery II (NMD4202) Q-Bank (MRCS Part A): 4,784 Curriculum-Tagged Surgical MCQs. Deployed at https://surgery-delta.vercel.app/",
         body: `
           <p><strong>Live Deployment URL:</strong> <a href="https://surgery-delta.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-teal-600 dark:text-teal-400 underline font-semibold">https://surgery-delta.vercel.app/</a></p>
           <p><strong>Scope &amp; Architecture:</strong> Interactive surgical assessment platform designed for 4th-year MBBCh trainees preparing for institutional Surgery II (NMD4202) and MRCS Part A examinations.</p>
@@ -1176,9 +1296,10 @@
       },
       {
         tag: "ARTIFACT 02 · AUTHENTICATED Q-BANK AUDIT CAPTURES",
-        title: "Verified Q-Bank UI & Explanation Screenshots (L4 · 37773 & L4 · 37817)",
+        title: "Verified Q-Bank UI & Explanation Captures (L4 · 37773 & L4 · 37817)",
         url: null,
-        citation: "Rokaya, M. (2025). Verified Surgical Q-Bank Item Audit Captures: L4·37773 (Uncomplicated Sigmoid Volvulus) & L4·37817 (Strangulated Sigmoid Volvulus). AASTMT Surgery II (NMD4202).",
+        wide: false,
+        citation: "Rokaya, M. (2026). Verified Surgical Q-Bank Item Audit Captures: L4·37773 (Uncomplicated Sigmoid Volvulus) & L4·37817 (Strangulated Sigmoid Volvulus). AASTMT Surgery II (NMD4202).",
         body: `
           <p><strong>Verified Item IDs:</strong> <code class="font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">L4 · 37773 · MEDIUM</code> and <code class="font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">L4 · 37817 · MEDIUM</code></p>
           <p><strong>Clinical Contrast Demonstrated:</strong></p>
@@ -1189,9 +1310,11 @@
         `
       },
       {
-        tag: "ARTIFACT 03 · SELECTED PRIMARY BIOSTATISTICS REPORT",
+        tag: "ARTIFACT 04 · SELECTED PRIMARY BIOSTATISTICS REPORT",
         title: "NHANES 2005–2018 Statistical Analysis Results Report (PDF)",
         url: "https://data-analysisforobsandsii.vercel.app/",
+        extLabel: "Open Live Resource →",
+        wide: false,
         citation: "Rokaya, M. et al. Statistical Analysis Results Report (NHANES 2005–2018): Systemic Immune-Inflammation Index (SII), Oxidative Balance Score (OBS), and Mortality (N = 33,136; 27,931 Complete Cases).",
         body: `
           <p><strong>Interactive Portal:</strong> <a href="https://data-analysisforobsandsii.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 underline font-semibold">https://data-analysisforobsandsii.vercel.app/</a></p>
@@ -1203,13 +1326,38 @@
         `
       },
       {
-        tag: "ARTIFACT 04 · CURRICULUM VITAE",
-        title: "Mohamed Rokaya — Medical AI Data Annotator Resume (PDF)",
-        url: null,
+        tag: "ARTIFACT 05 · CURRICULUM VITAE (1-PAGE PDF)",
+        title: "Mohamed Rokaya — Medical AI Data Annotator Resume",
+        url: RESUME_PDF_URL,
+        extLabel: "Open Full-Screen PDF ↗",
+        wide: true,
         citation: "Rokaya, M. (2026). Curriculum Vitae: Medical AI Data Annotator, Clinical Content Reviewer & 4th-Year MBBCh Candidate (AASTMT – Alamein).",
         body: `
-          <p><strong>Academic Standing:</strong> 4th-Year MBBCh Candidate at Arab Academy for Science, Technology &amp; Maritime Transport (AASTMT) – Alamein (2023–2028 Expected; Internship 2028–2030; Licensure 2030).</p>
-          <p><strong>Core Domains:</strong> Human-in-the-loop LLM auditing, MRCS Part A / USMLE Step 1 clinical item engineering, evidence-based guideline verification, and survey-weighted biostatistical analysis in R.</p>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2">
+            <span class="text-xs text-slate-600 dark:text-slate-400">Embedded 1-page PDF viewer (if your browser blocks inline PDFs, use the Download or Full-Screen buttons).</span>
+            <a href="${RESUME_PDF_URL}" download="Mohamed_Rokaya_Resume.pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-600 hover:bg-teal-700 text-white transition">
+              Download PDF &darr;
+            </a>
+          </div>
+          <div class="w-full h-[54vh] min-h-[380px] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800">
+            <iframe src="${RESUME_PDF_URL}#view=FitH" title="Mohamed Rokaya Resume PDF" class="w-full h-full border-0"></iframe>
+          </div>
+        `
+      },
+      {
+        tag: "ARTIFACT 03 · CURRICULUM ANKI DECK REPOSITORY (SEMESTERS 1–5)",
+        title: "Module-Specific Anki Flashcards (Semesters 1–5) — Google Drive",
+        url: ANKI_DRIVE_URL,
+        extLabel: "Open Google Drive Folder →",
+        wide: false,
+        citation: "Rokaya, M. (2023–2026). Curriculum-Mapped Medical Anki Flashcard Decks (Semesters 1–5): Human-Authored & Verified AI-Assisted Active Recall Decks. Google Drive Archive.",
+        body: `
+          <p><strong>Google Drive Folder:</strong> <a href="${ANKI_DRIVE_URL}" target="_blank" rel="noopener noreferrer" class="text-amber-600 dark:text-amber-400 underline font-semibold break-all">${ANKI_DRIVE_URL}</a></p>
+          <p><strong>Curriculum Coverage &amp; Quality Assurance:</strong></p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Longitudinal Scope:</strong> Covers institutional medical modules systematically from <strong>Semester 1 through Semester 5</strong>.</li>
+            <li><strong>Hybrid Authoring &amp; 100% Human Verification:</strong> Combines original flashcards authored directly from lecture notes with AI-assisted flashcards individually audited and edited by Mohamed Rokaya for clinical precision, atomicity, and exam alignment.</li>
+          </ul>
         `
       }
     ];
@@ -1218,7 +1366,7 @@
     // STATE MANAGEMENT
     // =========================================================================
     let currentSampleIdx = 0;
-    let currentAuditMode = 'audited'; // 'audited' | 'unaudited' | 'compare'
+    let currentAuditMode = 'audited';
     let selectedAnswers = {
       '0-audited': 2,
       '0-unaudited': null,
@@ -1227,7 +1375,7 @@
     };
 
     // =========================================================================
-    // THEME TOGGLE (Dark Default -> Light)
+    // THEME TOGGLE & ACTIVE NAV OBSERVER
     // =========================================================================
     function toggleTheme() {
       const html = document.documentElement;
@@ -1237,7 +1385,6 @@
       localStorage.setItem('mr-portfolio-theme', isDark ? 'dark' : 'light');
     }
 
-    // Initialize saved theme (defaults to dark mode)
     (function initTheme() {
       const saved = localStorage.getItem('mr-portfolio-theme');
       const isDark = saved ? saved === 'dark' : true;
@@ -1245,6 +1392,30 @@
       document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
       document.getElementById('icon-moon').classList.toggle('hidden', isDark);
     })();
+
+    function initScrollSpy() {
+      const navLinks = document.querySelectorAll('.nav-link');
+      const baseClass = "nav-link px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-700 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-400 hover:bg-white dark:hover:bg-slate-800";
+      const activeClass = "nav-link px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-white dark:bg-slate-800 text-teal-700 dark:text-teal-400 shadow-sm";
+
+      const setActive = (id) => {
+        navLinks.forEach(link => {
+          link.className = link.dataset.nav === id ? activeClass : baseClass;
+        });
+      };
+      setActive('overview');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      }, { rootMargin: "-30% 0px -55% 0px" });
+
+      ['overview', 'audit-lab', 'anki-decks', 'nhanes-study', 'cv-references'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+    }
 
     // =========================================================================
     // AUDIT LAB RENDERING
@@ -1434,7 +1605,6 @@
         ratioBadge.textContent = `Length-Cueing Ratio: ${ratio}x (SEVERE CUEING BIAS)`;
       }
 
-      // Render Option Word Count Bars
       const barsHtml = data.options.map((opt, idx) => {
         const wc = wordCounts[idx];
         const pct = Math.min(100, Math.round((wc / 30) * 100));
@@ -1447,7 +1617,7 @@
           <div class="space-y-1">
             <div class="flex items-center justify-between text-xs">
               <span class="font-semibold text-slate-700 dark:text-slate-300">
-                Option ${opt.letter} ${isCorrect ? '<span class="text-[10px] font-mono uppercase ml-1 px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-800">[Key]</span>' : ''}
+                Option ${opt.letter} ${isCorrect ? '<span class="text-[10px] font-mono uppercase ml-1 px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800">[Key]</span>' : ''}
               </span>
               <span class="font-mono text-xs ${!isAudited && isCorrect ? 'font-bold text-rose-600 dark:text-rose-400' : 'text-slate-500 dark:text-slate-400'}">
                 ${wc} words
@@ -1461,7 +1631,6 @@
       }).join('');
       document.getElementById('word-count-bars').innerHTML = barsHtml;
 
-      // Render Rubric Scores
       const rubricHtml = data.rubric.map(r => {
         const pass = r.status === 'pass';
         return `
@@ -1521,7 +1690,6 @@
 
     function renderForestPlot() {
       const container = document.getElementById('forest-plot-container');
-      // Scale HR from 0.70 to 2.10 -> 0% to 100%
       const minScale = 0.70;
       const maxScale = 2.10;
       const toPct = val => Math.max(0, Math.min(100, ((val - minScale) / (maxScale - minScale)) * 100));
@@ -1552,13 +1720,9 @@
               ${item.group}
             </div>
             <div class="sm:col-span-5 relative h-6 flex items-center">
-              <!-- Track -->
               <div class="w-full h-1.5 rounded-full bg-slate-200/80 dark:bg-slate-800 relative">
-                <!-- Null Reference Line (HR = 1.00) -->
                 <div class="absolute top-[-8px] bottom-[-8px] w-px border-l border-dashed border-slate-500 dark:border-slate-400 z-10" style="left: ${nullPct}%"></div>
-                <!-- 95% CI Whisker -->
                 <div class="absolute top-0 bottom-0 rounded-full ${item.highlight ? 'bg-blue-600' : 'bg-teal-600'}" style="left: ${leftPct}%; width: ${widthPct}%"></div>
-                <!-- Point Estimate Square -->
                 <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-sm rotate-45 ${item.highlight ? 'bg-blue-700 ring-2 ring-white dark:ring-slate-900' : 'bg-teal-700 ring-2 ring-white dark:ring-slate-900'} z-20" style="left: ${pointPct}%"></div>
               </div>
             </div>
@@ -1573,7 +1737,7 @@
     }
 
     // =========================================================================
-    // MODAL & CLIPBOARD UTILITIES (NO alert() USED)
+    // MODAL & CLIPBOARD UTILITIES
     // =========================================================================
     function showToast(msg) {
       const toast = document.getElementById('toast');
@@ -1588,7 +1752,15 @@
       }, 2600);
     }
 
-    function copyTextFallback(text) {
+    async function copyTextFallback(text, successMsg = 'Copied to clipboard') {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          showToast(successMsg);
+          return;
+        }
+      } catch (_) {}
+
       const textarea = document.createElement('textarea');
       textarea.value = text;
       textarea.style.position = 'fixed';
@@ -1597,7 +1769,7 @@
       textarea.select();
       try {
         document.execCommand('copy');
-        showToast('Reference citation copied to clipboard');
+        showToast(successMsg);
       } catch (e) {
         showToast('Unable to copy automatically');
       }
@@ -1605,11 +1777,16 @@
     }
 
     function copyCitation(idx) {
-      copyTextFallback(refArtifacts[idx].citation);
+      copyTextFallback(refArtifacts[idx].citation, 'Reference citation copied to clipboard');
     }
 
     function openRefModal(idx) {
       const art = refArtifacts[idx];
+      const dialog = document.getElementById('modal-dialog');
+      dialog.className = art.wide
+        ? "w-full max-w-4xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden transition-all"
+        : "w-full max-w-2xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden transition-all";
+
       document.getElementById('modal-tag').textContent = art.tag;
       document.getElementById('modal-title').textContent = art.title;
       document.getElementById('modal-body').innerHTML = art.body + `
@@ -1619,11 +1796,12 @@
       `;
 
       const copyBtn = document.getElementById('modal-copy-btn');
-      copyBtn.onclick = () => copyTextFallback(art.citation);
+      copyBtn.onclick = () => copyTextFallback(art.citation, 'Reference citation copied to clipboard');
 
       const extLink = document.getElementById('modal-ext-link');
       if (art.url) {
         extLink.href = art.url;
+        extLink.textContent = art.extLabel || "Open Live Resource →";
         extLink.classList.remove('hidden');
       } else {
         extLink.classList.add('hidden');
@@ -1640,9 +1818,12 @@
       modal.classList.remove('flex');
     }
 
-    // Close modal on backdrop click
     document.getElementById('ref-modal').addEventListener('click', function (e) {
       if (e.target === this) closeRefModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeRefModal();
     });
 
     // =========================================================================
@@ -1651,6 +1832,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       renderAuditLab();
       renderForestPlot();
+      initScrollSpy();
     });
   </script>
 </body>
